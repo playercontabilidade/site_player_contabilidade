@@ -1,41 +1,74 @@
 
 import React from "react";
+import { ArrowUpRight, Building2, FlaskConical, Factory, Pill, Store, Truck } from "lucide-react";
+
+const specialties = [
+  {
+    title: "Farmácias e Drogarias",
+    icon: Pill,
+    description: "Acompanhamento fiscal e contábil para organizar impostos, acompanhar resultados e apoiar a gestão de farmácias e drogarias.",
+  },
+  {
+    title: "Farmácias de manipulação",
+    icon: FlaskConical,
+    description: "Orientação contábil e tributária que considera as particularidades da manipulação e a organização da operação.",
+  },
+  {
+    title: "Distribuidoras",
+    icon: Truck,
+    description: "Apoio na organização fiscal das operações, no planejamento tributário e na leitura dos indicadores do negócio.",
+  },
+  {
+    title: "Indústrias farmacêuticas",
+    icon: Factory,
+    description: "Planejamento contábil e tributário para acompanhar custos, obrigações e resultados da atividade industrial.",
+  },
+  {
+    title: "Supermercados",
+    icon: Store,
+    description: "Suporte fiscal e contábil para organizar a rotina tributária, acompanhar custos e resultados e apoiar a gestão do seu supermercado.",
+  },
+  {
+    title: "Materiais de Construção",
+    icon: Building2,
+    description: "Assessoria fiscal e contábil para organizar a rotina do comércio e oferecer mais clareza sobre os resultados da empresa.",
+  },
+];
 
 const SpecialtiesSection: React.FC = () => {
   return (
-    <section className="w-full site-navy py-20 px-6">
-      <div className="w-full max-w-[1440px] mx-auto">
-        <div className="text-center space-y-8" data-aos="fade-up">
-          <h2 className="text-4xl font-bold text-center mb-4">
-            <span className="text-[#FFAA00]">Somos uma</span><br />
-            <span className="text-[#FFAA00]">Contabilidade Especializada</span>
+    <section id="especialidades" aria-labelledby="especialidades-titulo" className="w-full site-navy scroll-mt-[100px] py-20 px-6">
+      <div className="w-full max-w-[1200px] mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+          <p className="site-accent text-sm font-semibold uppercase tracking-[0.16em] mb-4">Especialidades</p>
+          <h2 id="especialidades-titulo" className="site-heading text-4xl md:text-[42px] font-bold leading-tight mb-5">
+            Conhecimento do seu setor para cuidar do seu negócio
           </h2>
-          
-          <p className="site-copy text-lg max-w-4xl mx-auto mb-12">
-            Mais de 1.600 empresas atendidas nos setores que mais exigem precisão e responsabilidade fiscal. Conheça nossas áreas de especialidade:
+          <p className="site-copy text-lg leading-8">
+            Cada segmento tem sua rotina e seus desafios. Conheça como a Player pode apoiar a gestão contábil e fiscal da sua empresa.
           </p>
-          
-          <div className="flex flex-col md:flex-row gap-6 justify-center items-center max-w-4xl mx-auto">
-            <a 
-              href="https://wa.me/5511994453204?text=Ol%C3%A1%2C%20vim%20do%20site.%20Gostaria%20de%20saber%20mais%20sobre%20Contabilidade%20Especializada%20em%20Farm%C3%A1cias%20e%20Drogarias."
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {specialties.map(({ title, icon: Icon, description }) => (
+            <a
+              key={title}
+              href={`https://wa.me/5511994453204?text=${encodeURIComponent(`Olá, vim do site. Gostaria de saber mais sobre contabilidade para ${title}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full md:w-auto bg-gradient-to-r from-[#FFAA00] to-[#F88805] rounded-2xl p-8 text-center transition-transform duration-300 hover:scale-105 cursor-pointer"
+              aria-label={`Conversar sobre ${title} pelo WhatsApp (abre em nova aba)`}
+              className="group min-w-0 flex flex-col rounded-[20px] border border-white/15 bg-white/5 p-7 transition-colors duration-300 hover:border-amber-400/70 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
             >
-              <div className="text-black text-sm font-medium mb-2">Contabilidade Especializada em</div>
-              <div className="text-black text-2xl font-bold">Farmácias e Drogarias</div>
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/10 text-amber-400 mb-6">
+                <Icon size={26} aria-hidden="true" />
+              </span>
+              <h3 className="text-white text-xl font-semibold leading-7 mb-3">{title}</h3>
+              <p className="site-copy text-base leading-7 mb-6">{description}</p>
+              <span className="site-accent mt-auto inline-flex items-center gap-2 text-sm font-semibold">
+                Falar com um especialista <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
             </a>
-            
-            <a 
-              href="https://wa.me/5511994453204?text=Ol%C3%A1%2C%20vim%20do%20site.%20Gostaria%20de%20saber%20mais%20sobre%20Contabilidade%20Especializada%20em%20Materiais%20de%20Constru%C3%A7%C3%A3o"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full md:w-auto bg-gradient-to-r from-[#FFAA00] to-[#F88805] rounded-2xl p-8 text-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-            >
-              <div className="text-black text-sm font-medium mb-2">Contabilidade Especializada em</div>
-              <div className="text-black text-2xl font-bold">Materiais de Construção</div>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 const StatsSection: React.FC = () => {
   const [stats, setStats] = useState({
     entrepreneurs: 0,
-    states: 0,
     satisfaction: 0
   });
 
@@ -12,7 +11,6 @@ const StatsSection: React.FC = () => {
     const duration = 2000; // 2 seconds
     const intervals = {
       entrepreneurs: null as NodeJS.Timeout | null,
-      states: null as NodeJS.Timeout | null,
       satisfaction: null as NodeJS.Timeout | null
     };
 
@@ -32,7 +30,6 @@ const StatsSection: React.FC = () => {
 
     // Start counting animations
     setTimeout(() => startCount(1600, 'entrepreneurs'), 200);
-    setTimeout(() => startCount(24, 'states'), 400);
     setTimeout(() => startCount(100, 'satisfaction'), 600);
 
     return () => {
@@ -57,10 +54,10 @@ const StatsSection: React.FC = () => {
           
           <div className="text-center">
             <div className="site-copy text-[48px] font-bold font-inter leading-[56px] max-md:text-[36px] max-md:leading-[42px]">
-              +{stats.states}
+              Presença nacional
             </div>
             <div className="site-copy text-lg font-medium font-inter max-md:text-base">
-              Estados Brasileiros
+              Atendemos todos estados Brasileiros
             </div>
           </div>
           

@@ -63,10 +63,10 @@ const AdvantageItem: React.FC<{
 
 const AdvantagesSection: React.FC = () => {
   return (
-    <section className="w-full site-light py-[84px]">
+    <section id="vantagens" tabIndex={-1} aria-labelledby="vantagens-titulo" className="w-full site-light scroll-mt-[100px] py-[84px]">
       <div className="w-full max-w-[1440px] mx-auto px-6">
         <div className="max-w-[1210px] mx-auto">
-          <h2 className="site-heading bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-[54px] font-bold font-inter leading-[62px] tracking-[-1.2px] text-center mb-[78px] max-md:text-[42px] max-md:leading-[48px] max-sm:text-[36px] max-sm:leading-[42px]" data-aos="fade-up">
+          <h2 id="vantagens-titulo" className="site-heading bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-[54px] font-bold font-inter leading-[62px] tracking-[-1.2px] text-center mb-[78px] max-md:text-[42px] max-md:leading-[48px] max-sm:text-[36px] max-sm:leading-[42px]" data-aos="fade-up">
             Vantagens que oferecemos:
           </h2>
           
@@ -83,15 +83,15 @@ const AdvantagesSection: React.FC = () => {
               image="/img/sobre-nos/equipe-reuniao.jpg"
               imagePosition="50% 75%"
               title="Suporte Especializado"
-              description="Estamos desde 2022 no mercado, +1.600 clientes e um time de contadores especialistas. Você pode confiar em uma empresa que economiza mais de R$ 7 milhões para seus clientes."
+              description="Estamos desde 2022 no mercado, +1.600 clientes e um time de contadores especialistas. Você pode confiar em uma empresa que economiza mais de R$ 20 milhões para seus clientes."
               imageFirst={false}
               delay={400}
             />
             
             <AdvantageItem 
               image="/img/vantagens/vantagem-3.png"
-              title="Aplicativo Financeiro e Contábil"
-              description="Você poderá contar com um aplicativo financeiro gratuito, integrado com nossa contabilidade. Veja sua previsão e detalhamento de impostos, emita e gerencie notas ficais, conte com um escritório virtual e receba notificações."
+              title="Tecnologia própria para uma gestão mais eficiente"
+              description="A Player conta com um sistema próprio, desenvolvido para simplificar e melhorar a organização financeira e contábil da sua empresa. Acesse informações, acompanhe seus impostos, gerencie documentos e receba notificações em um único ambiente digital. Com acesso totalmente online, você pode utilizar o sistema de qualquer dispositivo, onde e quando precisar, com mais praticidade, organização e autonomia."
               imageFirst={true}
               delay={600}
             />

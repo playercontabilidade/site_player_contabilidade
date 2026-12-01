@@ -13,6 +13,7 @@ const StructureSection: React.FC = () => {
     { src: "/img/sobre-nos/estrutura-sala-reunioes.jpg", position: "center" },
     { src: "/img/sobre-nos/estrutura-fachada-equipe.jpg", position: "50% 80%" },
     { src: "/img/sobre-nos/estrutura-reuniao-equipe.jpg", position: "50% 75%" },
+    { src: "/img/sobre-nos/equipe-fachada-bg.jpg", position: "50% 80%" },
   ];
   const slideCount = isMobile ? images.length : Math.ceil(images.length / 3);
   const activeSlide = Math.min(currentSlide, slideCount - 1);

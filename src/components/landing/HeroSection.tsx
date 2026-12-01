@@ -18,7 +18,7 @@ const HeroSection: React.FC = () => {
             </h1>
             
             <p className="text-slate-800 text-xl font-normal font-inter leading-7 max-md:text-lg max-sm:text-base">
-              Somos uma <span className="text-[#925003] font-bold">contabilidade especializada!</span> Atualmente atendemos <span className="text-[#925003] font-bold">+1.600 empresas</span>, entre os segmentos de farmácias, drogarias, farmácias de manipulação, distribuidoras e indústrias farmacêuticas.
+              Contabilidade estratégica, tecnologia própria e atendimento próximo para organizar sua gestão e apoiar o crescimento da sua empresa. Mais de <span className="text-[#925003] font-bold">1.600 empresas</span> contam com a Player em todo o Brasil.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 pt-8 justify-center">

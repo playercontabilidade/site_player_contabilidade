@@ -29,7 +29,10 @@ const AboutUsContent: React.FC = () => {
   return (
     <div className="w-full bg-[#0e1c2c]">
       <header className="site-navy relative min-h-screen bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "linear-gradient(rgba(14, 28, 44, 0.9), rgba(14, 28, 44, 0.9)), url('/img/sobre-nos/sobre-nos-bg.png')" }}>
+        style={{
+          backgroundImage: "linear-gradient(180deg, rgba(14, 28, 44, 0.72), rgba(14, 28, 44, 0.62) 55%, rgba(14, 28, 44, 0.78)), url('/img/sobre-nos/equipe-fachada-bg.jpg')",
+          backgroundPosition: "center 72%",
+        }}>
         <Navbar />
         
         {/* Quem somos section */}

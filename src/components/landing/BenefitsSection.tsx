@@ -37,7 +37,7 @@ const BenefitItem: React.FC<BenefitItemProps> = ({
   const screenId = useId().replace(/:/g, "");
 
   return (
-    <div className="w-full max-w-[1027px] px-8 py-8 site-card rounded-md border border-slate-200 flex gap-[37px] mb-16 max-md:flex-col max-md:items-center" data-aos="fade-up" data-aos-delay={delay}>
+    <div className="benefit-card w-full max-w-[1027px] px-8 py-8 site-card rounded-md border border-slate-200 flex gap-[37px] mb-16 max-md:flex-col max-md:items-center" data-aos="fade-up" data-aos-delay={delay}>
       <div className="w-72 max-w-full h-72 flex items-center flex-shrink-0">
         <svg viewBox="0 0 375 375" width="375" height="375" className="w-full h-auto" role="img" aria-label={`Tela do Impostograma: ${title}`}>
           <defs>
@@ -82,7 +82,7 @@ const BenefitItem: React.FC<BenefitItemProps> = ({
 
 const BenefitsSection: React.FC = () => {
   return (
-    <section className="w-full site-light py-24 relative">
+    <section className="home-benefits w-full site-light py-24 relative">
       {/* Linha divisória amarela no topo */}
       <div className="w-full h-4 absolute top-0 left-0 bg-gradient-to-b from-orange-400 via-amber-500 to-orange-300" />
       
@@ -92,7 +92,7 @@ const BenefitsSection: React.FC = () => {
             Ainda mais benefícios:
           </h2>
           
-          <div className="flex flex-col items-center">
+          <div className="benefits-list flex flex-col items-center">
             <BenefitItem panel="entregas" title="Agenda de entregas controladas pelo robô da Player" description="Nosso robô, com leitura de arquivos e envio automático, monitora todos os processos, minimizando assim qualquer risco de eventuais multas por perda de prazos." delay={200} />
             
             <BenefitItem panel="financeiro" title="Precificação descomplicada para lucrar mais!" description="Estratégias para oferecer preços melhores que a concorrência sem risco de prejuízos. Não adianta vender barato se você estiver perdendo dinheiro ou desrespeitando o PMC." delay={400} />

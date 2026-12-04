@@ -2,13 +2,16 @@
 import React from "react";
 import { ArrowUpRight, UsersRound } from "lucide-react";
 import { useTaxSimulator } from "@/hooks/useTaxSimulator";
+import HeroScrollFilm from "./HeroScrollFilm";
 
 const HeroSection: React.FC = () => {
   const { openModal } = useTaxSimulator();
 
   return (
-    <section className="player-hero" aria-labelledby="inicio-titulo">
-      <div className="player-hero__orbit" aria-hidden="true" />
+    <section className="player-hero player-hero--film" aria-labelledby="inicio-titulo">
+      <div className="hero-film__stage">
+      <HeroScrollFilm />
+      <div className="hero-film__shade" aria-hidden="true" />
       <div className="player-hero__layout">
           <div className="player-hero__copy">
             <p className="player-hero__eyebrow">Uma contabilidade que te entende</p>
@@ -51,20 +54,8 @@ const HeroSection: React.FC = () => {
             </div>
             
           </div>
-          <div className="player-hero__visual">
-            <div className="player-hero__gold-disc" aria-hidden="true" />
-            <div className="player-hero__navy-arc player-hero__navy-arc--first" aria-hidden="true" />
-            <div className="player-hero__navy-arc player-hero__navy-arc--second" aria-hidden="true" />
-            <img
-              src="/img/hero/player-retrato-recorte.png"
-              width={1024}
-              height={1536}
-              alt="Mulher com camisa da Player Contabilidade segurando um celular"
-              className="player-hero__portrait"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
+      </div>
+      <div className="hero-film__scroll" aria-hidden="true"><span>Role para explorar</span><span className="hero-film__track"><span /></span></div>
       </div>
     </section>
   );

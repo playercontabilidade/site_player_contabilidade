@@ -1,12 +1,16 @@
 
 import React from "react";
 import { Phone, Mail, Instagram, Facebook, Youtube, Linkedin, MapPin, Headphones, AlertTriangle } from "lucide-react";
+import HomeContact from "./HomeContact";
+import InstitutionalFooter from "./InstitutionalFooter";
+import HomeLocation from "./HomeLocation";
 
-const Footer: React.FC<{ tone?: "light" | "navy" }> = ({ tone = "light" }) => {
+const Footer: React.FC<{ tone?: "light" | "navy"; editorial?: boolean }> = ({ tone = "light", editorial = false }) => {
+  if (editorial) return <><HomeContact /><HomeLocation /><InstitutionalFooter tone={tone} /></>;
   return (
     <footer id="contato" className={`w-full scroll-mt-[100px] site-${tone}`}>
       <div className="w-full max-w-[1440px] mx-auto pt-[77px] pb-0 px-[53px] max-sm:pt-10 max-sm:px-5">
-        <div className="flex justify-between mb-[50px] max-md:flex-col max-md:items-center max-md:gap-10">
+        <div className="footer-columns flex justify-between mb-[50px] max-md:flex-col max-md:items-center max-md:gap-10">
           {/* Primeira coluna - Logo e certificações */}
           <div className="w-72 max-md:w-full" data-aos="fade-up">
             <a
@@ -157,7 +161,7 @@ const Footer: React.FC<{ tone?: "light" | "navy" }> = ({ tone = "light" }) => {
         </div>
         
         {/* Copyright section */}
-        <div className="w-full h-16 bg-transparent">
+        <div className="footer-copyright w-full h-16 bg-transparent">
           <div className="w-full max-w-[503px] mx-auto py-[15px] text-center site-muted text-base font-normal font-inter max-md:text-sm max-sm:text-xs">
             <span>
               Copyright © 2026 - Player Contabilidade | CNPJ 47.799.371/0001-49

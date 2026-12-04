@@ -48,6 +48,8 @@ const Navbar: React.FC = () => {
       case "/":
         if (location.hash === "#especialidades") return "Especialidades";
         if (location.hash === "#contato") return "Contato";
+        if (location.hash === "#quem-somos") return "Sobre Nós";
+        if (location.hash === "#solucoes") return "Soluções";
         return "Início";
       case "/sobre-nos":
         return "Sobre Nós";
@@ -59,6 +61,8 @@ const Navbar: React.FC = () => {
   };
 
   const activeItem = getActiveItem();
+  const aboutDestination = location.pathname === "/" ? "/#quem-somos" : "/sobre-nos";
+  const solutionsDestination = location.pathname === "/" ? "/#solucoes" : "/solucoes";
 
   return (
     <>
@@ -84,13 +88,13 @@ const Navbar: React.FC = () => {
               Início
             </Link>
             <Link
-              to="/sobre-nos"
+              to={aboutDestination}
               className={`cursor-pointer font-inter ${activeItem === "Sobre Nós" ? "text-amber-500 text-lg font-bold" : "text-slate-100 text-lg font-medium"} leading-loose`}
             >
               Sobre Nós
             </Link>
             <Link
-              to="/solucoes"
+              to={solutionsDestination}
               className={`cursor-pointer font-inter ${activeItem === "Soluções" ? "text-amber-500 text-lg font-bold" : "text-slate-100 text-lg font-medium"} leading-loose`}
             >
               Soluções
@@ -171,14 +175,14 @@ const Navbar: React.FC = () => {
                       Início
                     </Link>
                     <Link
-                      to="/sobre-nos"
+                      to={aboutDestination}
                       className={`block py-3 font-inter text-lg ${activeItem === "Sobre Nós" ? "text-amber-500 font-bold" : "text-slate-100 font-medium"}`}
                       onClick={() => setIsOpen(false)}
                     >
                       Sobre Nós
                     </Link>
                     <Link
-                      to="/solucoes"
+                      to={solutionsDestination}
                       className={`block py-3 font-inter text-lg ${activeItem === "Soluções" ? "text-amber-500 font-bold" : "text-slate-100 font-medium"}`}
                       onClick={() => setIsOpen(false)}
                     >

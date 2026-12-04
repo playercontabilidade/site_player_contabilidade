@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
-const StructureSection: React.FC = () => {
+const StructureSection: React.FC<{ editorial?: boolean }> = ({ editorial = false }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const isMobile = useIsMobile();
   const images = [
@@ -23,11 +23,13 @@ const StructureSection: React.FC = () => {
   const prevSlide = () => {
     setCurrentSlide((activeSlide - 1 + slideCount) % slideCount);
   };
-  return <section className="w-full site-navy py-16">
+  return <section className={`w-full site-navy py-16 ${editorial ? "home-structure home-section" : ""}`}>
       <div className="w-full max-w-[1440px] mx-auto px-6">
+        {editorial && <p className="home-kicker">Por dentro da Player</p>}
         <h2 className="site-heading text-[54px] font-bold font-inter leading-[62px] tracking-[-1px] bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-center mb-12 max-md:text-[42px] max-md:leading-[48px] max-sm:text-[36px] max-sm:leading-[42px]" data-aos="fade-up">
           Conheça nossa estrutura:
         </h2>
+        {editorial && <p className="home-description home-structure-description">Na nossa sede em Palmas, pessoas, conhecimento e tecnologia trabalham juntos para apoiar o seu negócio.</p>}
         
         <div className="relative max-w-[1200px] mx-auto" data-aos="fade-up" data-aos-delay="200">
           {/* Desktop version - 3 images */}
@@ -38,7 +40,7 @@ const StructureSection: React.FC = () => {
               {Array.from({
               length: Math.ceil(images.length / 3)
             }).map((_, slideIndex) => <div key={slideIndex} className="w-full flex-shrink-0 flex gap-4">
-                  {images.slice(slideIndex * 3, (slideIndex + 1) * 3).map((image, index) => <div key={index} className="flex-1">
+                  {images.slice(slideIndex * 3, (slideIndex + 1) * 3).map((image, index) => <div key={index} className="flex-1 min-w-0">
                       <img src={image.src} style={{ objectPosition: image.position }} alt={`Estrutura ${slideIndex * 3 + index + 1}`} className="w-full h-[300px] object-cover rounded-[12px]" />
                     </div>)}
                 </div>)}
@@ -57,11 +59,11 @@ const StructureSection: React.FC = () => {
           </div>
           
           {/* Navigation arrows - smaller size */}
-          <button onClick={prevSlide} className="absolute left-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white/20 backdrop-blur-[12px] border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300">
+          <button onClick={prevSlide} aria-label="Fotos anteriores da estrutura" className="absolute left-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white/20 backdrop-blur-[12px] border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300">
             <ArrowLeft size={16} />
           </button>
           
-          <button onClick={nextSlide} className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white/20 backdrop-blur-[12px] border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300">
+          <button onClick={nextSlide} aria-label="Próximas fotos da estrutura" className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-white/20 backdrop-blur-[12px] border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300">
             <ArrowRight size={16} />
           </button>
           

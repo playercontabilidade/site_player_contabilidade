@@ -32,10 +32,7 @@ const IndexContent: React.FC = () => {
 
   return (
     <div className="w-full bg-white">
-      <header 
-        className="site-light relative min-h-[100vh] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/img/hero/hero-bg-ouro.png')" }}
-      >
+      <header className="site-light relative">
         <Navbar />
         <HeroSection />
       </header>

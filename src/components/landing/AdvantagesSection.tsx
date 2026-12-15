@@ -14,7 +14,7 @@ const AdvantageItem: React.FC<{
     <>
       {imageFirst ? (
         <>
-          <div className="relative" data-aos="fade-right" data-aos-delay={delay}>
+          <div className="advantage-image relative" data-aos="fade-right" data-aos-delay={delay}>
             <img
               src={image}
               style={{ objectPosition: imagePosition }}
@@ -22,7 +22,7 @@ const AdvantageItem: React.FC<{
               alt={title}
             />
           </div>
-          <div className="w-[558px] max-md:w-full" data-aos="fade-left" data-aos-delay={delay + 200}>
+          <div className="advantage-copy w-[558px] max-md:w-full" data-aos="fade-left" data-aos-delay={delay + 200}>
             <h3 className="site-heading bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-[42px] font-bold font-inter leading-[50px] mb-5 max-md:text-[36px] max-md:leading-[42px] max-sm:text-[28px] max-sm:leading-[34px]">
               {title}
             </h3>
@@ -33,7 +33,7 @@ const AdvantageItem: React.FC<{
         </>
       ) : (
         <>
-          <div className="w-[558px] max-md:w-full" data-aos="fade-right" data-aos-delay={delay}>
+          <div className="advantage-copy w-[558px] max-md:w-full" data-aos="fade-right" data-aos-delay={delay}>
             <h3 className="site-heading bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-[42px] font-bold font-inter leading-[50px] mb-5 max-md:text-[36px] max-md:leading-[42px] max-sm:text-[28px] max-sm:leading-[34px]">
               {title}
             </h3>
@@ -41,7 +41,7 @@ const AdvantageItem: React.FC<{
               {description}
             </p>
           </div>
-          <div className="relative" data-aos="fade-left" data-aos-delay={delay + 200}>
+          <div className="advantage-image relative" data-aos="fade-left" data-aos-delay={delay + 200}>
             <img
               src={image}
               style={{ objectPosition: imagePosition }}
@@ -55,7 +55,7 @@ const AdvantageItem: React.FC<{
   );
 
   return (
-    <div className="w-full max-w-[1210px] flex gap-10 items-center mb-20 max-md:flex-col max-md:gap-8">
+    <div className="advantage-item w-full max-w-[1210px] flex gap-10 items-center mb-20 max-md:flex-col max-md:gap-8">
       {content}
     </div>
   );
@@ -63,14 +63,14 @@ const AdvantageItem: React.FC<{
 
 const AdvantagesSection: React.FC = () => {
   return (
-    <section id="vantagens" tabIndex={-1} aria-labelledby="vantagens-titulo" className="w-full site-light scroll-mt-[100px] py-[84px]">
+    <section id="vantagens" tabIndex={-1} aria-labelledby="vantagens-titulo" className="home-advantages w-full site-light scroll-mt-[100px] py-[84px]">
       <div className="w-full max-w-[1440px] mx-auto px-6">
         <div className="max-w-[1210px] mx-auto">
           <h2 id="vantagens-titulo" className="site-heading bg-gradient-to-r from-[#FFAA00] to-[#925003] bg-clip-text text-transparent text-[54px] font-bold font-inter leading-[62px] tracking-[-1.2px] text-center mb-[78px] max-md:text-[42px] max-md:leading-[48px] max-sm:text-[36px] max-sm:leading-[42px]" data-aos="fade-up">
             Vantagens que oferecemos:
           </h2>
           
-          <div className="flex flex-col items-center">
+          <div className="advantages-list flex flex-col items-center">
             <AdvantageItem 
               image="/img/sobre-nos/equipe-0999.jpg"
               title="Preços Customizados"

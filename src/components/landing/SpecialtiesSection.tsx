@@ -1,6 +1,7 @@
 
 import React from "react";
 import { ArrowUpRight, Building2, FlaskConical, Factory, Pill, Store, Truck } from "lucide-react";
+import ScrollVideo from "./ScrollVideo";
 
 const specialties = [
   {
@@ -37,9 +38,12 @@ const specialties = [
 
 const SpecialtiesSection: React.FC = () => {
   return (
-    <section id="especialidades" aria-labelledby="especialidades-titulo" className="w-full site-navy scroll-mt-[100px] py-20 px-6">
-      <div className="w-full max-w-[1200px] mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+    <section id="especialidades" aria-labelledby="especialidades-titulo" className="home-specialties home-specialties--film w-full site-navy scroll-mt-[100px]">
+      <div className="specialties-film__stage">
+        <ScrollVideo src="/videos/especialidades-scroll.mp4" mobileSrc="/videos/especialidades-mobile-scroll.mp4" mobilePoster="/img/especialidades-mobile-poster.webp" poster="/img/especialidades-poster.webp" sectionSelector=".home-specialties--film" />
+        <div className="specialties-film__shade" aria-hidden="true" />
+      <div className="specialties-film__content home-container">
+        <div className="specialties-film__intro" data-aos="fade-up">
           <p className="site-accent text-sm font-semibold uppercase tracking-[0.16em] mb-4">Especialidades</p>
           <h2 id="especialidades-titulo" className="site-heading text-4xl md:text-[42px] font-bold leading-tight mb-5">
             Conhecimento do seu setor para cuidar do seu negócio
@@ -49,7 +53,7 @@ const SpecialtiesSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="specialties-film__cards grid grid-cols-1 sm:grid-cols-2 gap-6">
           {specialties.map(({ title, icon: Icon, description }) => (
             <a
               key={title}
@@ -70,6 +74,7 @@ const SpecialtiesSection: React.FC = () => {
             </a>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

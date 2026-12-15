@@ -5,6 +5,9 @@ import HomeContact from "./HomeContact";
 import InstitutionalFooter from "./InstitutionalFooter";
 import HomeLocation from "./HomeLocation";
 
+// Escala por selo para que todos tenham a mesma altura visível (cada PNG tem margens diferentes).
+const SEAL_SCALE = [1.15, 1.07, 1.09, 1.15, 1.12, 1.15, 1.12, 1.09, 1.09];
+
 const Footer: React.FC<{ tone?: "light" | "navy"; editorial?: boolean }> = ({ tone = "light", editorial = false }) => {
   if (editorial) return <><HomeContact /><HomeLocation /><InstitutionalFooter tone={tone} /></>;
   return (
@@ -42,6 +45,7 @@ const Footer: React.FC<{ tone?: "light" | "navy"; editorial?: boolean }> = ({ to
                   key={i + 1}
                   src={`/img/selos/selo-${i + 1}.png`}
                   className="w-11 h-11"
+                  style={{ transform: `scale(${SEAL_SCALE[i]})` }}
                   alt={`Selo ${i + 1}`}
                 />
               ))}

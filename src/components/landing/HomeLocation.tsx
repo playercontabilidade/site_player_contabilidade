@@ -2,8 +2,8 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 
 const address = "Avenida Siqueira Campos, 5391, Palmas, Tocantins";
 // Same public map query used by the reference site's location section.
-const mapSource = "https://www.google.com/maps?q=Player%20Contabilidade%2C%20Av.%20Siqueira%20Campos%2C%20Jardim%20Aureny%20III%20(Taquaralto)%2C%20Palmas%20-%20TO&output=embed";
-const mapLink = "https://www.google.com/maps?cid=175021512181408638";
+const mapSource = "https://www.google.com/maps?q=Player%20Contabilidade%2C%20Avenida%20Siqueira%20Campos%2C%205391%2C%20Palmas%20-%20TO&z=17&output=embed";
+const mapLink = "https://www.google.com/maps/search/?api=1&query=Player%20Contabilidade%2C%20Avenida%20Siqueira%20Campos%2C%205391%2C%20Palmas%20-%20TO";
 
 export default function HomeLocation() {
   return (

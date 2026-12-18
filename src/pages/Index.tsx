@@ -1,6 +1,8 @@
 
 import React, { useEffect } from "react";
 import AOS from "aos";
+import { useSeo } from "@/hooks/useSeo";
+import { routeSeo } from "@/config/seo";
 import "aos/dist/aos.css";
 import Navbar from "@/components/landing/Navbar";
 import HeroSection from "@/components/landing/HeroSection";
@@ -20,6 +22,7 @@ import { useTaxSimulator } from "@/hooks/useTaxSimulator";
 import { Toaster } from "@/components/ui/toaster";
 
 const IndexContent: React.FC = () => {
+  useSeo(routeSeo["/"]);
   const { isModalOpen, closeModal } = useTaxSimulator();
   
   useEffect(() => {

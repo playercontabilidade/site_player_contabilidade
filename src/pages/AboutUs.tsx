@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
+import { useSeo } from "@/hooks/useSeo";
+import { routeSeo } from "@/config/seo";
 import "aos/dist/aos.css";
 import { Trophy, Eye, Gem } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
@@ -15,6 +17,7 @@ import TaxSimulatorModal from "@/components/forms/TaxSimulatorModal";
 import { useTaxSimulator } from "@/hooks/useTaxSimulator";
 
 const AboutUsContent: React.FC = () => {
+  useSeo(routeSeo["/sobre-nos"]);
   const { isModalOpen, closeModal } = useTaxSimulator();
   
   useEffect(() => {

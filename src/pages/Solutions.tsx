@@ -1,6 +1,8 @@
 
 import React, { useEffect } from "react";
 import AOS from "aos";
+import { useSeo } from "@/hooks/useSeo";
+import { routeSeo } from "@/config/seo";
 import "aos/dist/aos.css";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
@@ -11,6 +13,7 @@ import CookieConsent from "@/components/common/CookieConsent";
 import { TaxSimulatorProvider } from "@/hooks/useTaxSimulator";
 
 const SolutionsContent: React.FC = () => {
+  useSeo(routeSeo["/solucoes"]);
   useEffect(() => {
     AOS.init({
       duration: 800,

@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://playercontabilidade.vercel.app/sitemap.xml

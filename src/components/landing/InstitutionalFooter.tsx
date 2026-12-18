@@ -1,3 +1,6 @@
+// Escala por selo para que todos tenham a mesma altura visível (cada PNG tem margens diferentes).
+const SEAL_SCALE = [1.15, 1.07, 1.09, 1.15, 1.12, 1.15, 1.12, 1.09, 1.09];
+
 export default function InstitutionalFooter({ tone }: { tone: "light" | "navy" }) {
   return (
     <footer className={`home-institutional-footer site-${tone}`} aria-label="Rodapé institucional da Player Contabilidade">
@@ -25,7 +28,7 @@ export default function InstitutionalFooter({ tone }: { tone: "light" | "navy" }
           <h2 id="institutional-certifications-title">Certificações</h2>
           <ul>
             {Array.from({ length: 9 }, (_, index) => (
-              <li key={index + 1}><img src={`/img/selos/selo-${index + 1}.png`} alt={`Selo institucional ${index + 1}`} width={72} height={72} loading="lazy" /></li>
+              <li key={index + 1}><img src={`/img/selos/selo-${index + 1}.png`} alt={`Selo institucional ${index + 1}`} width={72} height={72} loading="lazy" style={{ transform: `scale(${SEAL_SCALE[index]})` }} /></li>
             ))}
           </ul>
         </section>
